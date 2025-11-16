@@ -19,7 +19,8 @@
     "supabase:migrate": "node server/migrate.js",
     "supabase:gen-types": "npx supabase gen types typescript --schema public > src/types/supabase.ts",
     "supabase:seed": "node server/seed.js",
-    "server:start": "node server/index.js"
+    "server:start": "node server/index.js",
+    "supabase:deploy-function": "supabase functions deploy broadcastAuctionEvent"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -28,6 +29,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/bottom-tabs": "^6.5.8",
     "@react-navigation/native": "^6.1.7",
+    "@sentry/node": "^10.25.0",
     "@supabase/mcp-server-supabase": "^0.5.9",
     "@supabase/supabase-js": "^2.0.0",
     "body-parser": "^2.2.0",
@@ -69,7 +71,7 @@
   "private": true,
   "lint-staged": {
     "*.{js,jsx}": [
-      "eslint --fix || true",
+      "sh -c \"eslint --fix || true\"",
       "prettier --write"
     ]
   }

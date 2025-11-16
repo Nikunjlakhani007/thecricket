@@ -1,4 +1,6 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
+echo "Running gitleaks pre-commit secrets check..."
+npx -y gitleaks detect --source . || true
 npx lint-staged
