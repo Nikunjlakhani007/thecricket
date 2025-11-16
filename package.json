@@ -15,10 +15,10 @@
     "lint:ci": "eslint . --ext .js,.jsx --max-warnings=0",
     "format": "prettier --write .",
     "supabase:init": "npx supabase init",
-    "supabase:start": "npx supabase start"
-    ,"supabase:migrate": "node server/migrate.js"
+    "supabase:start": "npx supabase start",
+    "supabase:migrate": "node server/migrate.js",
+    "supabase:gen-types": "npx supabase gen types typescript --schema public > src/types/supabase.ts"
   },
-  
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
@@ -53,9 +53,17 @@
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-native": "^4.0.0",
+    "husky": "^9.1.7",
     "jest": "^30.2.0",
+    "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
     "ws": "^8.18.3"
   },
   "private": true
+  ,"lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
 }
