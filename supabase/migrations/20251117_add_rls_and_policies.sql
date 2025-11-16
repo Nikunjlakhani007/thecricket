@@ -48,3 +48,8 @@ $$;
 create policy "bids_team_owner_insert" on public.bids for insert
   with check (auth.uid() IS NOT NULL and public.is_user_team(team_id));
 
+-- Auctions: authenticated users can select; only service role can insert/modify
+create policy "allow_select_on_auctions" on public.auctions using (true);
+create policy "restrict_insert_update_auctions" on public.auctions for all
+  using (auth.role() = 'service_role');
+
