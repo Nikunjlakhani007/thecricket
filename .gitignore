@@ -1,0 +1,18 @@
+node_modules/
+.expo/
+.expo-shared/
+.env
+.env.*
+.vscode/
+.idea/
+dist/
+build/
+.DS_Store
+npm-debug.log
+yarn-error.log
+.yarn/
+android/
+ios/
+
+# Ignore files containing supabase credentials
+Supabase.md
