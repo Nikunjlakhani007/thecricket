@@ -113,7 +113,20 @@ app.post('/api/auctions/start', async (req, res) => {
 
     if (auctionError) return res.status(500).json({ error: auctionError.message });
 
-    // Optionally broadcast realtime event
+    // Optionally broadcast realtime event via Supabase Edge Function
+    try {
+      if (process.env.SUPABASE_FUNCTIONS_ENABLED === 'true') {
+        await supabaseAdmin.functions.invoke('broadcastAuctionEvent', {
+          body: JSON.stringify({
+            auction_id: auction[0].id,
+            eventType: 'auction_started',
+            payload: { player_id },
+          }),
+        });
+      }
+    } catch (e) {
+      console.warn('Edge function broadcast failed', e.message || e);
+    }
     res.status(201).json({ auction: auction[0], player });
   } catch (err) {
     res.status(500).json({ error: err.message });
