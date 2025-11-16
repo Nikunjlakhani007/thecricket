@@ -2,11 +2,13 @@
 // Deploy with `supabase functions deploy broadcastAuctionEvent`
 
 import { serve } from 'std/server';
-import { createClient } from '@supabase/supabase-js';
+// Use the ESM build of Supabase for Deno Edge Functions
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 serve(async (req) => {
   try {
-    const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     const body = await req.json();
