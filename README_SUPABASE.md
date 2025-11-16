@@ -7,8 +7,10 @@ This document explains how to set up a local Supabase backend for development an
    - Install: `npm install -g supabase`
    - Initialize a local project (creates `supabase/` folder that contains migrations / schema):
        npx supabase init
-   - Start local stack (Postgres + Realtime + Storage):
-       npx supabase start
+      - Start local stack (Postgres + Realtime + Storage):
+         npx supabase start
+      - Push schema to the local project (optional):
+         npx supabase db push
 
 2) Create a Supabase project (cloud) and get URLs and keys
    - Use the dashboard or `supabase projects create` to create a cloud instance.
@@ -17,11 +19,20 @@ This document explains how to set up a local Supabase backend for development an
 
 3) Environment variables
    - Copy `.env.example` to `.env` at the repo root and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the service role key in the client or commit it.
+   - Add `SUPABASE_SERVICE_ROLE_KEY` to GitHub secrets if you plan to run migrations (`Supabase Migrations` workflow uses this secret).
 
 4) Local server (for admin work)
    - Use `server/supabaseServer.js` which expects `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` in the environment. It can run in CI or a secure backend.
+   - Use `npm run supabase:migrate` or the GitHub action `Supabase Migrations` to apply repo migrations to your Supabase instance.
 
 5) Secure key practices
    - Never commit anon keys (for demo it's ok), but never commit service role keys.
    - Use GitHub Secrets + EAS secrets for deployments.
    - Add secret scanning to pre-commit hooks for safety.
+   - The repo contains a `Gitleaks` GitHub Action (`.github/workflows/secret-scan.yml`) that runs on push and pull requests.
+
+6) Run migrations, seed & generate types
+
+   - Run migrations locally: `npx supabase migration run` or `npm run supabase:migrate`
+   - Seed sample data: `npm run supabase:seed` (requires `SUPABASE_SERVICE_ROLE_KEY`)
+   - Generate TypeScript types: `npm run supabase:gen-types` (creates `src/types/supabase.ts`)
