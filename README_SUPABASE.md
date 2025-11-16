@@ -20,6 +20,7 @@ This document explains how to set up a local Supabase backend for development an
 3) Environment variables
    - Copy `.env.example` to `.env` at the repo root and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the service role key in the client or commit it.
    - Add `SUPABASE_SERVICE_ROLE_KEY` to GitHub secrets if you plan to run migrations (`Supabase Migrations` workflow uses this secret).
+      - Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SNYK_TOKEN`, `SENTRY_DSN`, `DD_SERVICE_NAME` as GitHub repository secrets.
 
 4) Local server (for admin work)
    - Use `server/supabaseServer.js` which expects `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` in the environment. It can run in CI or a secure backend.
@@ -34,5 +35,6 @@ This document explains how to set up a local Supabase backend for development an
 6) Run migrations, seed & generate types
 
    - Run migrations locally: `npx supabase migration run` or `npm run supabase:migrate`
+      - Run the manual GitHub workflow to migrate: `gh workflow run "Supabase Migrations" --repo <owner>/<repo>` (or use Actions UI). Ensure the secrets above are present.
    - Seed sample data: `npm run supabase:seed` (requires `SUPABASE_SERVICE_ROLE_KEY`)
    - Generate TypeScript types: `npm run supabase:gen-types` (creates `src/types/supabase.ts`)
