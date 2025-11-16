@@ -20,6 +20,14 @@ jobs:
         run: npm run lint
       - name: Typecheck + tests
         run: npm test --silent
+      - name: NPM Audit
+        run: npm audit --audit-level=moderate || true
+      - name: Snyk scan (optional)
+        if: secrets.SNYK_TOKEN
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          npx snyk test || true
       - name: Supabase env check
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then echo "Supabase variables missing" >&2; fi

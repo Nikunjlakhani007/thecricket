@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Cricket Auction Live",
+    "slug": "cricket-auction-live",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./resources/player-avatar.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./resources/hero-bg.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1426"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourdomain.cricketauction"
+    },
+    "android": {
+      "package": "com.yourdomain.cricketauction",
+      "adaptiveIcon": {
+        "foregroundImage": "./resources/player-avatar.png",
+        "backgroundColor": "#0B1426"
+      }
+    },
+    "web": {
+      "favicon": "./resources/player-avatar.png"
+    },
+    "plugins": ["expo-font"]
+  }
+}

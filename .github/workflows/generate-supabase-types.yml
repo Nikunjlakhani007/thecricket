@@ -1,0 +1,26 @@
+name: Generate Supabase TypeScript Types
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gen-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - run: npm ci
+      - name: Generate types
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          npm run supabase:gen-types
+      - name: Upload types
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-types
+          path: src/types/supabase.ts

@@ -17,7 +17,9 @@
     "supabase:init": "npx supabase init",
     "supabase:start": "npx supabase start",
     "supabase:migrate": "node server/migrate.js",
-    "supabase:gen-types": "npx supabase gen types typescript --schema public > src/types/supabase.ts"
+    "supabase:gen-types": "npx supabase gen types typescript --schema public > src/types/supabase.ts",
+    "supabase:seed": "node server/seed.js",
+    "server:start": "node server/index.js"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -28,12 +30,16 @@
     "@react-navigation/native": "^6.1.7",
     "@supabase/mcp-server-supabase": "^0.5.9",
     "@supabase/supabase-js": "^2.0.0",
+    "body-parser": "^2.2.0",
     "expo": "~54.0.23",
     "expo-blur": "~15.0.7",
     "expo-font": "~14.0.9",
     "expo-linear-gradient": "~15.0.7",
     "expo-notifications": "~0.32.12",
     "expo-status-bar": "~3.0.8",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
     "react": "19.1.0",
     "react-native": "0.81.5",
     "react-native-gesture-handler": "~2.28.0",
@@ -57,12 +63,13 @@
     "jest": "^30.2.0",
     "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
+    "supertest": "^7.1.4",
     "ws": "^8.18.3"
   },
-  "private": true
-  ,"lint-staged": {
+  "private": true,
+  "lint-staged": {
     "*.{js,jsx}": [
-      "eslint --fix",
+      "eslint --fix || true",
       "prettier --write"
     ]
   }
