@@ -33,6 +33,7 @@
     "@supabase/mcp-server-supabase": "^0.5.9",
     "@supabase/supabase-js": "^2.0.0",
     "body-parser": "^2.2.0",
+    "dd-trace": "^5.78.0",
     "expo": "~54.0.23",
     "expo-blur": "~15.0.7",
     "expo-font": "~14.0.9",

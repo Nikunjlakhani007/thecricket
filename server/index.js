@@ -6,6 +6,17 @@ const rateLimit = require('express-rate-limit');
 const { supabaseAdmin } = require('./supabaseServer');
 
 const app = express();
+// Datadog trace integration (optional)
+if (process.env.DD_SERVICE_NAME) {
+  try {
+    const tracer = require('dd-trace').init({
+      service: process.env.DD_SERVICE_NAME,
+    });
+    console.log('Datadog tracer initialized');
+  } catch (err) {
+    console.warn('Datadog tracer failed to initialize', err.message || err);
+  }
+}
 // Sentry integration (optional)
 if (process.env.SENTRY_DSN) {
   const Sentry = require('@sentry/node');
@@ -140,15 +151,13 @@ app.post('/api/auctions/end', async (req, res) => {
     if (playerError) return res.status(500).json({ error: playerError.message });
 
     // Optionally add audit log
-    await supabaseAdmin
-      .from('audit_logs')
-      .insert([
-        {
-          actor_supabase_uid: null,
-          event: 'auction_end',
-          details: { auction_id, winner_team_id, final_price },
-        },
-      ]);
+    await supabaseAdmin.from('audit_logs').insert([
+      {
+        actor_supabase_uid: null,
+        event: 'auction_end',
+        details: { auction_id, winner_team_id, final_price },
+      },
+    ]);
 
     res.json({ auction });
   } catch (err) {
