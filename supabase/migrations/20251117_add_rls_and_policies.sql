@@ -24,3 +24,27 @@ create policy "allow_modify_bids_by_team" on public.bids for update, delete
 -- Example: prevent anonymous writes to players table (admin only). This denies insert for anon.
 create policy "deny_anonymous_insert_players" on public.players for insert
   with check (auth.uid() IS NOT NULL);
+
+-- Players ownership
+alter table public.players add column if not exists created_by text;
+alter table public.players add column if not exists updated_by text;
+create policy "players_owner_modify" on public.players for update, delete
+  using (created_by = auth.uid());
+create policy "players_owner_insert" on public.players for insert
+  with check (auth.uid() = created_by);
+
+-- Teams: only owner can modify (teams.created_by)
+alter table public.teams add column if not exists created_by text;
+create policy "teams_owner_modify" on public.teams for update, delete
+  using (created_by = auth.uid());
+create policy "teams_owner_insert" on public.teams for insert
+  with check (auth.uid() = created_by);
+
+-- Bids: allow insert if the user is authenticated and team_id belongs to user's teams
+create function if not exists public.is_user_team(team uuid) returns boolean language sql stable as $$
+select exists(select 1 from public.teams where id = team and created_by = auth.uid());
+$$;
+
+create policy "bids_team_owner_insert" on public.bids for insert
+  with check (auth.uid() IS NOT NULL and public.is_user_team(team_id));
+

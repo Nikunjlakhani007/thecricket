@@ -1,3 +1,21 @@
+-- Create users table and audit logs for administrative events
+create table if not exists public.users (
+  id uuid primary key default gen_random_uuid(),
+  name text,
+  email text unique,
+  supabase_uid text unique,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- audit logs
+create table if not exists public.audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  actor_supabase_uid text,
+  event text,
+  details jsonb,
+  created_at timestamptz default now()
+);
 -- Create users and audit_logs
 create table if not exists public.users (
   id uuid primary key default gen_random_uuid(),
