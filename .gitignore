@@ -16,3 +16,4 @@ ios/
 
 # Ignore files containing supabase credentials
 Supabase.md
+.kilocode/

@@ -1,0 +1,27 @@
+Supabase local setup and integration notes
+=========================================
+
+This document explains how to set up a local Supabase backend for development and how this project integrates with Supabase.
+
+1) Install Supabase CLI and start a local instance
+   - Install: `npm install -g supabase`
+   - Initialize a local project (creates `supabase/` folder that contains migrations / schema):
+       npx supabase init
+   - Start local stack (Postgres + Realtime + Storage):
+       npx supabase start
+
+2) Create a Supabase project (cloud) and get URLs and keys
+   - Use the dashboard or `supabase projects create` to create a cloud instance.
+   - Copy the `SUPABASE_URL` and `SUPABASE_ANON_KEY` to your `.env` or to EAS/CI secrets.
+   - For backend operations that require higher privileges (migrations, admin tasks), create a service role key and store it in `SUPABASE_SERVICE_ROLE_KEY`.
+
+3) Environment variables
+   - Copy `.env.example` to `.env` at the repo root and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the service role key in the client or commit it.
+
+4) Local server (for admin work)
+   - Use `server/supabaseServer.js` which expects `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` in the environment. It can run in CI or a secure backend.
+
+5) Secure key practices
+   - Never commit anon keys (for demo it's ok), but never commit service role keys.
+   - Use GitHub Secrets + EAS secrets for deployments.
+   - Add secret scanning to pre-commit hooks for safety.
